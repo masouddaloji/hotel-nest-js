@@ -1,5 +1,4 @@
 // use prisma-8
-
 enum UserRole {
   CUSTOMER
   HOTEL_MANAGER
@@ -7,12 +6,12 @@ enum UserRole {
 }
 
 model User {
-  id String @id @onCreate(uuid())
-  email String @unique
-  name  String
-  passwordHash String
-  role UserRole @default(CUSTOMER)
-  isActive Boolean @default(true)
- createdAt TimestamptzString   @default(now())
-  updatedAt TimestamptzString   @onCreate(now()) @onUpdate(now())
+  id        String            @id @onCreate(uuid())
+  email     String            @unique
+  name      String
+  password  String
+  role      UserRole          @default(CUSTOMER)
+  isActive  Boolean           @default(true)
+  createdAt TimestamptzString @default(now())
+  updatedAt TimestamptzString @onCreate(now()) @onUpdate(now())
 }
