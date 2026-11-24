@@ -7,13 +7,17 @@
     "User": {
       "model": "User",
       "namespace": "public"
+    },
+    "UserRole": {
+      "model": "UserRole",
+      "namespace": "public"
     }
   },
   "domain": {
     "namespaces": {
       "public": {
         "enum": {
-          "UserRole": {
+          "UserRoleType": {
             "codecId": "pg/text@1",
             "members": [
               {
@@ -34,6 +38,13 @@
         "models": {
           "User": {
             "fields": {
+              "birthDate": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/date-string@1",
+                  "kind": "scalar"
+                }
+              },
               "createdAt": {
                 "nullable": false,
                 "type": {
@@ -42,6 +53,13 @@
                 }
               },
               "email": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "firstName": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/text@1",
@@ -62,7 +80,14 @@
                   "kind": "scalar"
                 }
               },
-              "name": {
+              "lastName": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "nationalCode": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/text@1",
@@ -70,6 +95,77 @@
                 }
               },
               "password": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "updatedAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-string@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "roles": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "userId"
+                  ]
+                },
+                "to": {
+                  "model": "UserRole",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "birthDate": {
+                  "column": "birthDate"
+                },
+                "createdAt": {
+                  "column": "createdAt"
+                },
+                "email": {
+                  "column": "email"
+                },
+                "firstName": {
+                  "column": "firstName"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "isActive": {
+                  "column": "isActive"
+                },
+                "lastName": {
+                  "column": "lastName"
+                },
+                "nationalCode": {
+                  "column": "nationalCode"
+                },
+                "password": {
+                  "column": "password"
+                },
+                "updatedAt": {
+                  "column": "updatedAt"
+                }
+              },
+              "namespaceId": "public",
+              "table": "User"
+            }
+          },
+          "UserRole": {
+            "fields": {
+              "id": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/text@1",
@@ -84,49 +180,51 @@
                 },
                 "valueSet": {
                   "entityKind": "enum",
-                  "entityName": "UserRole",
+                  "entityName": "UserRoleType",
                   "namespaceId": "public",
                   "plane": "domain"
                 }
               },
-              "updatedAt": {
+              "userId": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/timestamptz-string@1",
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               }
             },
-            "relations": {},
+            "relations": {
+              "user": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "userId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "User",
+                  "namespace": "public"
+                }
+              }
+            },
             "storage": {
               "fields": {
-                "createdAt": {
-                  "column": "createdAt"
-                },
-                "email": {
-                  "column": "email"
-                },
                 "id": {
                   "column": "id"
-                },
-                "isActive": {
-                  "column": "isActive"
-                },
-                "name": {
-                  "column": "name"
-                },
-                "password": {
-                  "column": "password"
                 },
                 "role": {
                   "column": "role"
                 },
-                "updatedAt": {
-                  "column": "updatedAt"
+                "userId": {
+                  "column": "userId"
                 }
               },
               "namespaceId": "public",
-              "table": "User"
+              "table": "UserRole"
             }
           }
         }
@@ -139,14 +237,12 @@
         "entries": {
           "table": {
             "User": {
-              "checks": [
-                {
-                  "expression": "\"role\" IN ('CUSTOMER', 'HOTEL_MANAGER', 'ADMIN')",
-                  "name": "User_role_check_5aae73be",
-                  "prefix": "User_role_check"
-                }
-              ],
               "columns": {
+                "birthDate": {
+                  "codecId": "pg/date-string@1",
+                  "dataType": "pg/date",
+                  "nullable": false
+                },
                 "createdAt": {
                   "codecId": "pg/timestamptz-string@1",
                   "dataType": "pg/timestamptz",
@@ -157,6 +253,11 @@
                   "nullable": false
                 },
                 "email": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "firstName": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": false
@@ -175,7 +276,12 @@
                   },
                   "nullable": false
                 },
-                "name": {
+                "lastName": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "nationalCode": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": false
@@ -184,21 +290,6 @@
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": false
-                },
-                "role": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
-                  "default": {
-                    "kind": "literal",
-                    "value": "CUSTOMER"
-                  },
-                  "nullable": false,
-                  "valueSet": {
-                    "entityKind": "valueSet",
-                    "entityName": "UserRole",
-                    "namespaceId": "public",
-                    "plane": "storage"
-                  }
                 },
                 "updatedAt": {
                   "codecId": "pg/timestamptz-string@1",
@@ -218,12 +309,97 @@
                   "columns": [
                     "email"
                   ]
+                },
+                {
+                  "columns": [
+                    "nationalCode"
+                  ]
+                }
+              ]
+            },
+            "UserRole": {
+              "checks": [
+                {
+                  "expression": "\"role\" IN ('CUSTOMER', 'HOTEL_MANAGER', 'ADMIN')",
+                  "name": "UserRole_role_check_5aae73be",
+                  "prefix": "UserRole_role_check"
+                }
+              ],
+              "columns": {
+                "id": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "role": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "default": {
+                    "kind": "literal",
+                    "value": "CUSTOMER"
+                  },
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "UserRoleType",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "userId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "UserRole_userId_idx_a489d58a"
+                  },
+                  "source": {
+                    "columns": [
+                      "userId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "UserRole"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "User"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "userId"
+                  ],
+                  "name": "UserRole_userId_idx_a489d58a",
+                  "prefix": "UserRole_userId_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
+              "uniques": [
+                {
+                  "columns": [
+                    "userId",
+                    "role"
+                  ]
                 }
               ]
             }
           },
           "valueSet": {
-            "UserRole": {
+            "UserRoleType": {
               "kind": "valueSet",
               "values": [
                 "CUSTOMER",
@@ -237,10 +413,10 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "5e3fc8471e545f580ec92beced01f9da655692d6488c4dd5517e3cb44f75a35a"
+    "storageHash": "a4c86134aed9641caad4033cc2e1304a4e702fcc470cd67a091c5f166f7eb6db"
   },
   "execution": {
-    "executionHash": "face4cf3e521c7a0aaa6b32e0a661c1a9f6e6d8a15491881a227d9359739b085",
+    "executionHash": "0fb994e1b2ff14de7ebe960fd045059c7c8c494c861718a22320be1a4f702a36",
     "mutations": {
       "defaults": [
         {
@@ -266,6 +442,17 @@
           "ref": {
             "entry": "User",
             "field": "updatedAt",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "uuidv4",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "UserRole",
+            "field": "id",
             "namespace": "public"
           }
         }

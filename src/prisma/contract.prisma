@@ -1,17 +1,29 @@
 // use prisma-8
-enum UserRole {
+enum UserRoleType {
   CUSTOMER
   HOTEL_MANAGER
   ADMIN
 }
 
 model User {
-  id        String            @id @onCreate(uuid())
-  email     String            @unique
-  name      String
-  password  String
-  role      UserRole          @default(CUSTOMER)
-  isActive  Boolean           @default(true)
-  createdAt TimestamptzString @default(now())
-  updatedAt TimestamptzString @onCreate(now()) @onUpdate(now())
+  id           String            @id @onCreate(uuid())
+  email        String            @unique
+  nationalCode String            @unique
+  birthDate    DateString
+  firstName    String
+  lastName     String
+  password     String
+  roles         UserRole[]
+  isActive     Boolean           @default(true)
+  createdAt    TimestamptzString @default(now())
+  updatedAt    TimestamptzString @onCreate(now()) @onUpdate(now())
+}
+
+model UserRole {
+  id     String       @id @onCreate(uuid())
+  role   UserRoleType @default(CUSTOMER)
+  userId String
+  user   User         @relation(fields: [userId], references: [id])
+
+  @@unique([userId, role])
 }

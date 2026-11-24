@@ -6,6 +6,7 @@ import {
   MaxLength,
   MinLength,
 } from 'class-validator';
+import { Match } from '../../common/decorators/match.decorators';
 
 export class CreateUserDto {
   @IsNotEmpty({
@@ -59,4 +60,15 @@ export class CreateUserDto {
     message: 'Password must contain at least one special character (@$!%*?&).',
   })
   password!: string;
+  @IsNotEmpty({
+    message: 'Password is required.',
+  })
+  @IsString({
+    message: 'Password must be a string.',
+  })
+  @MaxLength(128, {
+    message: 'Password must not exceed 128 characters.',
+  })
+  @Match('password', { message: 'Passwords do not match.' })
+  confirmPassword!: string;
 }
