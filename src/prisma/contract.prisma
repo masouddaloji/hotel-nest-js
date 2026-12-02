@@ -15,8 +15,8 @@ model User {
   password     String
   roles         UserRole[]
   isActive     Boolean           @default(true)
-  createdAt    TimestamptzString @default(now())
-  updatedAt    TimestamptzString @onCreate(now()) @onUpdate(now())
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @onCreate(now()) @onUpdate(now())
 }
 
 model UserRole {

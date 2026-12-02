@@ -1,11 +1,25 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
+import { hashPassword } from '../common/utils/password.util.js';
+import { UsersRepository } from './user.repository.js';
 
 @Injectable()
 export class UserService {
-  create(createUserDto: CreateUserDto) {
-    return 'This action adds a new user';
+  constructor(private readonly userRepository: UsersRepository) {}
+
+  async create(createUserDto: CreateUserDto) {
+    const { password, confirmPassword: _, birthDate, ...rest } = createUserDto;
+    const birth = new Date(birthDate);
+    if (birth >= new Date()) {
+      throw new BadRequestException('Birth date must be in the past.');
+    }
+    const hashedPassword = await hashPassword(password);
+    return this.userRepository.create({
+      ...rest,
+      birthDate,
+      password: hashedPassword,
+    });
   }
 
   findAll() {
