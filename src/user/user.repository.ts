@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { or } from '@prisma/orm-postgres/orm-client';
 import { PrismaService } from '../prisma/prisma.service';
 
@@ -18,19 +18,25 @@ export class UsersRepository {
     return this.prisma.db.orm.public.User.whereUnique({ nationalCode }).first();
   }
 
-  async create(
-    data: Parameters<typeof this.prisma.db.orm.public.User.create>[0],
-  ) {
-    const { email, nationalCode } = data;
-
+  async checkUserExists(email: string, nationalCode: string) {
     const existingUser = await this.prisma.db.orm.public.User.where((user) =>
       or(user.email.eq(email), user.nationalCode.eq(nationalCode)),
     ).first();
+    return !!existingUser;
+  }
 
-    if (existingUser) {
-      throw new BadRequestException('User already exists');
-    }
-
+  async create(
+    data: Parameters<typeof this.prisma.db.orm.public.User.create>[0],
+  ) {
     return this.prisma.db.orm.public.User.create(data);
+  }
+  
+  async update(
+    id: string,
+    data: Parameters<typeof this.prisma.db.orm.public.User.update>[0],
+  ) {
+    return await this.prisma.db.orm.public.User.whereUnique({ id }).update(
+      data,
+    );
   }
 }
