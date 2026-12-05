@@ -7,11 +7,11 @@ import {
   MaxLength,
   MinLength,
 } from 'class-validator';
+import { IsNationalCode } from '../../common/decorators/is-national-code.decorator';
 import { Match } from '../../common/decorators/match.decorators';
 import { Trim } from '../../common/decorators/transform.decorators';
-import { IsNationalCode } from '../../common/decorators/is-national-code.decorator';
 
-export class CreateUserDto {
+export class RegisterUserDto {
   @Trim()
   @IsString({ message: 'Email must be a string.' })
   @IsNotEmpty({ message: 'Email is required.' })
