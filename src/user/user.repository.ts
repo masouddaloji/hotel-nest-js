@@ -6,16 +6,12 @@ import { PrismaService } from '../prisma/prisma.service';
 export class UsersRepository {
   constructor(private readonly prisma: PrismaService) {}
 
+  async findAll() {
+    return this.prisma.db.orm.public.User.all();
+  }
+
   async findById(id: string) {
     return this.prisma.db.orm.public.User.whereUnique({ id }).first();
-  }
-
-  async findByEmail(email: string) {
-    return this.prisma.db.orm.public.User.whereUnique({ email }).first();
-  }
-
-  async findByNationalCode(nationalCode: string) {
-    return this.prisma.db.orm.public.User.whereUnique({ nationalCode }).first();
   }
 
   async checkUserExists(email: string, nationalCode: string) {
@@ -30,7 +26,7 @@ export class UsersRepository {
   ) {
     return this.prisma.db.orm.public.User.create(data);
   }
-  
+
   async update(
     id: string,
     data: Parameters<typeof this.prisma.db.orm.public.User.update>[0],
@@ -38,5 +34,8 @@ export class UsersRepository {
     return await this.prisma.db.orm.public.User.whereUnique({ id }).update(
       data,
     );
+  }
+  async delete(id: string) {
+    return await this.prisma.db.orm.public.User.whereUnique({ id }).delete();
   }
 }
